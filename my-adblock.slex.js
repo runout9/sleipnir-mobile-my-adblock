@@ -6,7 +6,7 @@
 // @description:ja まとめブログの広告・おすすめ・人気記事を非表示にします。
 // @include https://*/*
 // @include http://*/*
-// @version 1.7.7
+// @version 1.7.8
 // @history 1.0.0 Generic version for livedoor matome blogs.
 // @origin https://raw.githubusercontent.com/runout9/sleipnir-mobile-my-adblock/main/my-adblock.slex.js
 // ==/UserScript==
@@ -45,7 +45,7 @@ function hideFloating(){var A=document.querySelectorAll('div,section,aside');for
 function hideProfileIcons(){var L=document.querySelectorAll('a[href]');for(var i=0;i<L.length;i++){var h=L[i].getAttribute('href')||'';if(!/facebook\.com\/|x\.com\/|twitter\.com\/|instagram\.com\/|youtube\.com\//.test(h))continue;var r=L[i].getBoundingClientRect();if(tx(L[i]).length<3&&r.width>0&&r.width<80&&r.height<80)hide(L[i]);}}
 function hideSideArrows(){var SL=document.querySelectorAll('a[href*="scroll_btn"]');for(var k=0;k<SL.length;k++)hide(SL[k]);var A=document.querySelectorAll('a,div,button');for(var i=0;i<A.length;i++){var e=A[i],cs;try{cs=window.getComputedStyle(e)}catch(x){continue}if(!cs||(cs.position!=='fixed'&&cs.position!=='absolute'))continue;var r=e.getBoundingClientRect();var edge=r.left<10||r.right>window.innerWidth-10;var mid=r.top>window.innerHeight*0.25&&r.bottom<window.innerHeight*0.85;if(edge&&mid&&r.width>0&&r.width<90&&r.height>30&&r.height<200&&tx(e).length<10)hide(e);}}
 function hideTopMenu(){var A=document.querySelectorAll('nav,div,header');for(var i=0;i<A.length;i++){var e=A[i],cs;try{cs=window.getComputedStyle(e)}catch(x){continue}var r=e.getBoundingClientRect();if(r.top<200&&r.height>0&&r.height<90&&tx(e).indexOf('TOP')>=0&&tx(e).length<100)hide(e);}}
-function hideSearchAndGap(){var F=document.querySelectorAll('form');for(var i=0;i<F.length;i++){if(tx(F[i]).indexOf('検索')>=0&&F[i].querySelector('input')){var p=F[i].parentElement;if(p&&tx(p).length<20)hide(p);else hide(F[i]);}}var D=document.querySelectorAll('div');for(var j=0;j<D.length;j++){var r=D[j].getBoundingClientRect();if(r.top>0&&r.top<400&&r.width>window.innerWidth*0.8&&r.height>80&&r.height<300&&tx(D[j]).length===0&&!D[j].querySelector('img,iframe'))hide(D[j]);}}
+function hideSearchAndGap(){var F=document.querySelectorAll('form');for(var i=0;i<F.length;i++){if(F[i].querySelector('input')&&(tx(F[i]).indexOf('検索')>=0||F[i].innerHTML.indexOf('検索')>=0)){var p=F[i].parentElement;if(p&&tx(p).length<20)hide(p);else hide(F[i]);}}var D=document.querySelectorAll('div');for(var j=0;j<D.length;j++){var r=D[j].getBoundingClientRect();if(r.top>0&&r.top<400&&r.width>window.innerWidth*0.8&&r.height>80&&r.height<300&&tx(D[j]).length===0&&!D[j].querySelector('img'))hide(D[j]);}}
 var running=false;
 function cleanup(){if(running)return;running=true;var livedoor=/livedoor|doorblog|blog\.jp/.test(H)||document.body.innerHTML.indexOf('livedoor Blog')>=0||document.body.innerHTML.indexOf('まとめポータル')>=0;var steps=livedoor?[hideByText,hidePopular,hideCards,hideLinks,hideFrames,hideSections,hideFixed,hideAmazon,hideAmazonLinks,hideAmazonText,hideSNS,fixScroll,hideAB,hideSideArrows,hideTopMenu,hideSearchAndGap]:[hideFrames,hideFixed,hideAB,hideSNS,hideShareSection,hideFloating,hideProfileIcons,hideSideArrows,hideTopMenu,hideSearchAndGap];for(var i=0;i<steps.length;
 i++){try{steps[i]()}catch(e){}}running=false;}cleanup();var timer=null;
