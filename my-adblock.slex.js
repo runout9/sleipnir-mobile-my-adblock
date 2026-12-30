@@ -6,7 +6,7 @@
 // @description:ja まとめブログの広告・おすすめ・人気記事を非表示にします。
 // @include https://*/*
 // @include http://*/*
-// @version 1.5.2
+// @version 1.5.3
 // @history 1.0.0 Generic version for livedoor matome blogs.
 // @origin https://raw.githubusercontent.com/runout9/sleipnir-mobile-my-adblock/main/my-adblock.slex.js
 // ==/UserScript==
@@ -24,7 +24,7 @@ function hideCards(){var L=document.querySelectorAll('a[href]');for(var i=0;i<L.
 if(!a.querySelector('img')||tx(a).length<8)continue;var host='';try{var u=new URL(a.getAttribute('href')||'',location.href);
 host=u.hostname}catch(e){continue}if(host!==H){var p=a.parentElement;if(p&&!content(p)&&tx(p)===tx(a))p.remove();else a.remove();cards++;
 }}}function hideLinks(){var L=document.querySelectorAll('a[href]');for(var i=0;i<L.length;i++)if(has(L[i].getAttribute('href')||'',AD))shell(L[i]);
-}function hideFrames(){var F=document.querySelectorAll('iframe');for(var i=0;i<F.length;i++){var s=F[i].getAttribute('src')||'';if(has(s,['platform.twitter.com/widgets','line.me','hatena'])){shell(F[i]);continue;}if(s&&has(s,KP))continue;
+}function hideFrames(){var F=document.querySelectorAll('iframe');for(var i=0;i<F.length;i++){var s=F[i].getAttribute('src')||'';if(s.indexOf('platform.twitter.com/widgets')>=0&&s.indexOf('tweet')<0&&F[i].getBoundingClientRect().height<80){shell(F[i]);continue;}if(has(s,['line.me','hatena'])){shell(F[i]);continue;}if(s&&has(s,KP))continue;
 if(!s||s==='about:blank'||has(s,FR))shell(F[i]);else if(s.indexOf('http')===0&&s.indexOf(H)<0&&s.indexOf('blog.livedoor.com')<0)shell(F[i]);
 }var S=document.querySelectorAll('ins.adsbygoogle,[id^="div-gpt-ad"],.blog_ad');for(var j=0;j<S.length;j++)shell(S[j]);
 }function hideSections(){var Hs=document.querySelectorAll('h2,h3');for(var i=0;i<Hs.length;i++){var h=Hs[i];if(tx(h)==='今週の人気記事'||tx(h)==='人気記事'||tx(h)==='先月の人気記事'){var pp=h.parentElement;if(pp&&pp.tagName!=='BODY')hide(pp);else{hide(h);var ss=h.nextElementSibling;while(ss&&!/^(H1|H2)$/.test(ss.tagName)){var nn=ss.nextElementSibling;hide(ss);ss=nn;}}continue;}if(HD.indexOf(tx(h))<0)continue;var p=h.parentElement;
