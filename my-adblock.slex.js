@@ -6,7 +6,7 @@
 // @description:ja まとめブログの広告・おすすめ・人気記事を非表示にします。
 // @include https://*/*
 // @include http://*/*
-// @version 1.5.8
+// @version 1.5.9
 // @history 1.0.0 Generic version for livedoor matome blogs.
 // @origin https://raw.githubusercontent.com/runout9/sleipnir-mobile-my-adblock/main/my-adblock.slex.js
 // ==/UserScript==
@@ -42,7 +42,7 @@ function hideByText(){var phrases=['Amazonアソシエイト広告','ほかの�
 function hidePopular(){var E=document.querySelectorAll('li,div');for(var i=0;i<E.length;i++){var t=tx(E[i]);if(/^[1-9]\d?\s/.test(t)&&t.length<200&&!E[i].querySelector('iframe,blockquote')&&E[i].querySelector('img')&&E[i].querySelector('a[href*="/archives/"]')&&t.indexOf('コメント(')<0)hide(E[i]);}}
 function hideShareSection(){var E=document.querySelectorAll('h2,h3,h4,p,div,span');for(var i=0;i<E.length;i++){var t=tx(E[i]);if(E[i].children.length===0&&/シェアする$|シェア$/.test(t)&&t.length<30){var pp=E[i].parentElement;if(pp&&tx(pp).length<200&&!pp.querySelector('h1'))hide(pp);else{hide(E[i]);var sib=E[i].nextElementSibling;if(sib&&tx(sib).length<50)hide(sib);}}}var B=document.querySelectorAll('button,a');for(var j=0;j<B.length;j++){var al=B[j].getAttribute('aria-label')||'';if(/facebook|twitter|line|hatena|pinterest/i.test(al)&&/share|シェア|投稿/i.test(al))shell(B[j]);}}
 var running=false;
-function cleanup(){if(running)return;running=true;var livedoor=/livedoor|doorblog|blog\.jp/.test(H)||document.body.innerHTML.indexOf('livedoor Blog')>=0||document.body.innerHTML.indexOf('まとめポータル')>=0;var steps=livedoor?[hideCards,hideLinks,hideFrames,hideFixed,hideAmazon,hideAmazonLinks,hideAmazonText,hideSNS,fixScroll,hideAB]:[hideFrames,hideFixed,hideAB,hideSNS,hideShareSection];for(var i=0;i<steps.length;
+function cleanup(){if(running)return;running=true;var livedoor=/livedoor|doorblog|blog\.jp/.test(H)||document.body.innerHTML.indexOf('livedoor Blog')>=0||document.body.innerHTML.indexOf('まとめポータル')>=0;var steps=livedoor?[hideCards,hideFrames,hideFixed,fixScroll,hideAB]:[hideFrames,hideFixed,hideAB,hideSNS,hideShareSection];for(var i=0;i<steps.length;
 i++){try{steps[i]()}catch(e){}}running=false;}cleanup();var timer=null;
 if(window.MutationObserver){var ob=new MutationObserver(function(){if(timer)return;timer=setTimeout(function(){timer=null;cleanup()},300);});
 ob.observe(document.documentElement,{childList:true,subtree:true});}setTimeout(cleanup,2000);})();;
