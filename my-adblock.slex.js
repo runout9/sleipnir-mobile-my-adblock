@@ -6,7 +6,7 @@
 // @description:ja まとめブログの広告・おすすめ・人気記事を非表示にします。
 // @include https://*/*
 // @include http://*/*
-// @version 1.4.0
+// @version 1.4.1
 // @history 1.0.0 Generic version for livedoor matome blogs.
 // @origin https://raw.githubusercontent.com/runout9/sleipnir-mobile-my-adblock/main/my-adblock.slex.js
 // ==/UserScript==
