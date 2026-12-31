@@ -6,7 +6,7 @@
 // @description:ja まとめブログの広告・おすすめ・人気記事を非表示にします。
 // @include https://*/*
 // @include http://*/*
-// @version 1.7.47
+// @version 1.7.48
 // @history 1.0.0 Generic version for livedoor matome blogs.
 // @origin https://raw.githubusercontent.com/runout9/sleipnir-mobile-my-adblock/main/my-adblock.slex.js
 // ==/UserScript==
@@ -55,7 +55,7 @@ function hideDupComments(){var A=document.querySelectorAll('.plugin-comment_list
 function hideSmallLink(){var A=document.querySelectorAll('aside.section-box');for(var i=0;i<A.length;i++){var r=A[i].getBoundingClientRect();var c=A[i].cloneNode(true);var sc=c.querySelectorAll('script,style');for(var j=0;j<sc.length;j++)sc[j].remove();var t=(c.textContent||'').replace(/\s+/g,'');if(r.height>0&&r.height<70&&(A[i].querySelectorAll('a').length===1||t.length===0))A[i].remove();}}
 function hideAdUnits(){var A=document.querySelectorAll('div[class*="fluct"],div.adsbygoogle,ins.adsbygoogle');for(var i=0;i<A.length;i++)A[i].remove();}
 var running=false;
-function cleanup(){if(running)return;running=true;var livedoor=/livedoor|doorblog|blog\.jp/.test(H)||document.body.innerHTML.indexOf('livedoor Blog')>=0||document.body.innerHTML.indexOf('まとめポータル')>=0;var steps=livedoor?[hideByText,hidePopular,hideCards,hideLinks,hideFrames,hideSections,hideFixed,hideAmazon,hideAmazonLinks,hideAmazonText,hideSNS,fixScroll,hideAB,hideSideArrows,hideTopMenu,hideSearchAndGap,hideWeekly,hideRecentPopular,hideSideBlocks,hideCategoryRanking,hideDupComments,hideSmallLink,hideAdUnits,diagGap]:[hideFrames,hideFixed,hideAB,hideSNS,hideShareSection,hideFloating,hideProfileIcons,hideSideArrows,hideTopMenu,hideSearchAndGap,hideWeekly,hideRecentPopular,hideSideBlocks,hideCategoryRanking,hideDupComments,hideSmallLink,hideAdUnits,diagGap];for(var i=0;i<steps.length;
+function cleanup(){if(running)return;running=true;var livedoor=/livedoor|doorblog|blog\.jp/.test(H)||document.body.innerHTML.indexOf('livedoor Blog')>=0||document.body.innerHTML.indexOf('まとめポータル')>=0;var steps=livedoor?[hideByText,hidePopular,hideCards,hideLinks,hideFrames,hideSections,hideFixed,hideAmazon,hideAmazonLinks,hideAmazonText,hideSNS,fixScroll,hideAB,hideSideArrows,hideTopMenu,hideSearchAndGap,hideWeekly,hideRecentPopular,hideSideBlocks,hideCategoryRanking,hideDupComments,hideSmallLink,hideAdUnits]:[hideFrames,hideFixed,hideAB,hideSNS,hideShareSection,hideFloating,hideProfileIcons,hideSideArrows,hideTopMenu,hideSearchAndGap,hideWeekly,hideRecentPopular,hideSideBlocks,hideCategoryRanking,hideDupComments,hideSmallLink,hideAdUnits];for(var i=0;i<steps.length;
 i++){try{steps[i]()}catch(e){}}running=false;}cleanup();var timer=null;
 if(window.MutationObserver){var ob=new MutationObserver(function(){if(timer)return;timer=setTimeout(function(){timer=null;cleanup()},300);});
 ob.observe(document.documentElement,{childList:true,subtree:true});}setTimeout(cleanup,2000);})();;
