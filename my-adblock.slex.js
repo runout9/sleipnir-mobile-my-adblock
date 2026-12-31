@@ -6,7 +6,7 @@
 // @description:ja まとめブログの広告・おすすめ・人気記事を非表示にします。
 // @include https://*/*
 // @include http://*/*
-// @version 1.7.86
+// @version 1.7.87
 // @history 1.0.0 Generic version for livedoor matome blogs.
 // @origin https://raw.githubusercontent.com/runout9/sleipnir-mobile-my-adblock/main/my-adblock.slex.js
 // ==/UserScript==
@@ -15,7 +15,7 @@ var AD=['ssp.getallmedia.com','tr.ad-stir.com','rt.gsspat.jp','cs.ademon.net','o
 var FR=['getallmedia','ad-stir','gsspat','ademon','googlesyndication','doubleclick','microad','fluct','i-mobile','geniee','popin','criteo','kwcdn'];
 var KP=['youtube','youtu.be','twitter','x.com','line.me','hatena','instagram',H,'blogimg.jp'];
 var HD=['まとめポータル','まとめ カテゴリ人気ブログ','トレンド','あなたへのおすすめ'];function has(t,p){if(!t)return false;for(var i=0;i<p.length;i++)if(t.indexOf(p[i])>=0)return true;
-return false}function tx(e){return(e&&e.textContent?e.textContent:'').replace(/\s+/g,' ').trim()}function hide(e){if(e&&e.nodeType===1)e.style.setProperty('display','none','important')}function content(e){if(!e||e.nodeType!==1)return true;
+return false}function tx(e){return(e&&e.textContent?e.textContent:'').replace(/\s+/g,' ').trim()}function hide(e){if(e&&e.querySelector&&e.querySelector('.pager_fixed'))return;if(e&&e.classList&&e.classList.contains('pager_fixed'))return;if(e&&e.nodeType===1)e.style.setProperty('display','none','important')}function content(e){if(!e||e.nodeType!==1)return true;
 var t=e.tagName;if(t==='HTML'||t==='BODY'||t==='MAIN'||t==='HEADER'||t==='FOOTER'||t==='NAV')return true;if(e.querySelector&&e.querySelector('h1'))return true;
 var n=0,L=e.querySelectorAll?e.querySelectorAll('a[href]'):[];for(var i=0;i<L.length;i++){var h=L[i].getAttribute('href')||'';
 if(h.indexOf('/archives/')>=0&&!has(h,AD))n++}return n>=3||tx(e).length>600;}function shell(e){var target=e,node=e;for(var d=0;d<4;d++){var p=node.parentElement;
